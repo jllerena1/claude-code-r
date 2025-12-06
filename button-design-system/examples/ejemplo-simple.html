@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo Simple - Button Design System</title>
+    <link rel="stylesheet" href="../css/buttons.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f3f4f6;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Ejemplo de Landing Page</h1>
+        <p>Este es un ejemplo simple de cómo usar la librería de botones en tu proyecto.</p>
+
+        <div class="button-group">
+            <button class="btn btn-primary btn-lg">
+                Comenzar Ahora
+            </button>
+            <button class="btn btn-outline btn-outline-primary btn-lg">
+                Saber Más
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h1>Formulario de Contacto</h1>
+        <p>Completa este formulario y nos pondremos en contacto contigo.</p>
+
+        <form>
+            <input type="text" placeholder="Nombre" style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #d1d5db; border-radius: 6px;">
+            <input type="email" placeholder="Email" style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #d1d5db; border-radius: 6px;">
+            <textarea placeholder="Mensaje" rows="4" style="width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #d1d5db; border-radius: 6px;"></textarea>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-success btn-md">
+                    Enviar Mensaje
+                </button>
+                <button type="reset" class="btn btn-ghost btn-ghost-gray btn-md">
+                    Limpiar
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h1>Producto en Venta</h1>
+        <p><strong>Precio:</strong> $99.99</p>
+
+        <div class="button-group">
+            <button class="btn btn-primary btn-md" onclick="agregarCarrito()">
+                Agregar al Carrito
+            </button>
+            <button class="btn btn-soft-secondary btn-md btn-square">
+                ♡
+            </button>
+            <button class="btn btn-outline btn-outline-secondary btn-md">
+                Compartir
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function agregarCarrito() {
+            alert('¡Producto agregado al carrito!');
+        }
+    </script>
+</body>
+</html>

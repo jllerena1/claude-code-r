@@ -1,0 +1,348 @@
+/* ========================================
+   BUTTON DESIGN SYSTEM
+   Una librería simple de botones reutilizables
+   ======================================== */
+
+/* === VARIABLES CSS === */
+:root {
+  /* Colores primarios */
+  --btn-primary: #6366f1;
+  --btn-primary-hover: #4f46e5;
+  --btn-primary-active: #4338ca;
+
+  /* Colores secundarios */
+  --btn-secondary: #ec4899;
+  --btn-secondary-hover: #db2777;
+  --btn-secondary-active: #be185d;
+
+  /* Colores de estado */
+  --btn-success: #10b981;
+  --btn-success-hover: #059669;
+  --btn-danger: #ef4444;
+  --btn-danger-hover: #dc2626;
+
+  /* Colores neutros */
+  --btn-gray: #6b7280;
+  --btn-gray-hover: #4b5563;
+  --btn-white: #ffffff;
+  --btn-black: #000000;
+
+  /* Sombras */
+  --btn-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  --btn-shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+  /* Bordes */
+  --btn-radius: 8px;
+  --btn-border-width: 2px;
+
+  /* Transiciones */
+  --btn-transition: all 0.2s ease;
+}
+
+/* === BASE BUTTON === */
+.btn {
+  /* Reset */
+  border: none;
+  outline: none;
+  text-decoration: none;
+
+  /* Layout */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  /* Tipografía */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1;
+
+  /* Efectos */
+  cursor: pointer;
+  transition: var(--btn-transition);
+  border-radius: var(--btn-radius);
+  box-shadow: var(--btn-shadow);
+
+  /* Estados */
+  user-select: none;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--btn-shadow-hover);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: var(--btn-shadow);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* === TAMAÑOS === */
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 14px;
+  min-height: 32px;
+}
+
+.btn-md {
+  padding: 12px 24px;
+  font-size: 16px;
+  min-height: 44px;
+}
+
+.btn-lg {
+  padding: 16px 32px;
+  font-size: 18px;
+  min-height: 56px;
+}
+
+.btn-xl {
+  padding: 20px 40px;
+  font-size: 20px;
+  min-height: 64px;
+}
+
+/* === VARIANTES - FILLED === */
+.btn-primary {
+  background-color: var(--btn-primary);
+  color: var(--btn-white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  background-color: var(--btn-primary-active);
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary);
+  color: var(--btn-white);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--btn-secondary-hover);
+}
+
+.btn-secondary:active:not(:disabled) {
+  background-color: var(--btn-secondary-active);
+}
+
+.btn-success {
+  background-color: var(--btn-success);
+  color: var(--btn-white);
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: var(--btn-success-hover);
+}
+
+.btn-danger {
+  background-color: var(--btn-danger);
+  color: var(--btn-white);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--btn-danger-hover);
+}
+
+/* === VARIANTES - OUTLINE === */
+.btn-outline {
+  background-color: transparent;
+  border: var(--btn-border-width) solid;
+  box-shadow: none;
+}
+
+.btn-outline-primary {
+  border-color: var(--btn-primary);
+  color: var(--btn-primary);
+}
+
+.btn-outline-primary:hover:not(:disabled) {
+  background-color: var(--btn-primary);
+  color: var(--btn-white);
+}
+
+.btn-outline-secondary {
+  border-color: var(--btn-secondary);
+  color: var(--btn-secondary);
+}
+
+.btn-outline-secondary:hover:not(:disabled) {
+  background-color: var(--btn-secondary);
+  color: var(--btn-white);
+}
+
+.btn-outline-success {
+  border-color: var(--btn-success);
+  color: var(--btn-success);
+}
+
+.btn-outline-success:hover:not(:disabled) {
+  background-color: var(--btn-success);
+  color: var(--btn-white);
+}
+
+.btn-outline-danger {
+  border-color: var(--btn-danger);
+  color: var(--btn-danger);
+}
+
+.btn-outline-danger:hover:not(:disabled) {
+  background-color: var(--btn-danger);
+  color: var(--btn-white);
+}
+
+/* === VARIANTES - GHOST === */
+.btn-ghost {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.btn-ghost-primary {
+  color: var(--btn-primary);
+}
+
+.btn-ghost-primary:hover:not(:disabled) {
+  background-color: rgba(99, 102, 241, 0.1);
+}
+
+.btn-ghost-secondary {
+  color: var(--btn-secondary);
+}
+
+.btn-ghost-secondary:hover:not(:disabled) {
+  background-color: rgba(236, 72, 153, 0.1);
+}
+
+.btn-ghost-gray {
+  color: var(--btn-gray);
+}
+
+.btn-ghost-gray:hover:not(:disabled) {
+  background-color: rgba(107, 114, 128, 0.1);
+}
+
+/* === VARIANTES - SOFT === */
+.btn-soft-primary {
+  background-color: rgba(99, 102, 241, 0.1);
+  color: var(--btn-primary);
+  box-shadow: none;
+}
+
+.btn-soft-primary:hover:not(:disabled) {
+  background-color: rgba(99, 102, 241, 0.2);
+}
+
+.btn-soft-secondary {
+  background-color: rgba(236, 72, 153, 0.1);
+  color: var(--btn-secondary);
+  box-shadow: none;
+}
+
+.btn-soft-secondary:hover:not(:disabled) {
+  background-color: rgba(236, 72, 153, 0.2);
+}
+
+.btn-soft-success {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--btn-success);
+  box-shadow: none;
+}
+
+.btn-soft-success:hover:not(:disabled) {
+  background-color: rgba(16, 185, 129, 0.2);
+}
+
+/* === BOTONES ESPECIALES === */
+
+/* Botón con ancho completo */
+.btn-block {
+  width: 100%;
+  display: flex;
+}
+
+/* Botón redondo/circular */
+.btn-round {
+  border-radius: 9999px;
+}
+
+/* Botón cuadrado (para iconos) */
+.btn-square {
+  aspect-ratio: 1;
+  padding: 12px;
+}
+
+/* Botón con loading */
+.btn-loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.btn-loading::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 50%;
+  left: 50%;
+  margin-left: -8px;
+  margin-top: -8px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: btn-spin 0.6s linear infinite;
+  color: inherit;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* === GRUPOS DE BOTONES === */
+.btn-group {
+  display: inline-flex;
+  gap: 0;
+}
+
+.btn-group .btn {
+  border-radius: 0;
+  margin-left: -1px;
+}
+
+.btn-group .btn:first-child {
+  border-top-left-radius: var(--btn-radius);
+  border-bottom-left-radius: var(--btn-radius);
+  margin-left: 0;
+}
+
+.btn-group .btn:last-child {
+  border-top-right-radius: var(--btn-radius);
+  border-bottom-right-radius: var(--btn-radius);
+}
+
+/* === ICONOS === */
+.btn-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.btn-icon-left {
+  margin-right: 4px;
+}
+
+.btn-icon-right {
+  margin-left: 4px;
+}
